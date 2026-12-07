@@ -22,7 +22,7 @@ Usar Node 22.18+ o una versión actual compatible con Vite. Las pruebas usan la 
 
 Se conservan las rutas institucionales de origen, salvo la calculadora temporalmente oculta, y se agregan `/web/documentos/` y `/web/contacto/`. Inicio también responde en `/` como alias de preview. La biblioteca tiene búsqueda, filtros en URL, recuento, restablecimiento y estado vacío. Las nóminas permiten buscar sin tildes o diferencias de mayúsculas, filtrar por grupo/profesión e inicial del apellido. Tabla desktop y fichas móviles muestran los mismos datos.
 
-Incluye menú móvil con manejo del foco y Escape, FAQ y comunicado accesibles, organigrama HTML, cinco fichas documentales de certificación y canales de atención centralizados. Los archivos públicos conservan sus URLs originales; no se migró ni retiró infraestructura.
+Incluye menú móvil con manejo del foco y Escape, FAQ y comunicado accesibles, organigrama HTML, cinco fichas documentales de certificación y canales de atención centralizados. Los PDF disponibles se sirven desde `/documentos/`. Las fichas sin PDF muestran «Documento pendiente».
 
 **Calculadora oculta temporalmente:** la opción `features.tariffCalculator` en `src/data/site.ts` controla sus accesos, navegación y ruta pública. Con el valor `false`, no se genera su HTML ni se incluye en el sitemap, y su URL muestra la página 404. El código se conserva para retomarlo después.
 
@@ -51,7 +51,7 @@ No incluye CMS ni panel editorial: los cambios se realizan en archivos y requier
 
 El dominio canónico confirmado es `https://cenardarbitraje.com`, conservando las rutas `/web/`. El build de producción permite indexación por defecto y genera sitemap y robots.txt. Configurar `SITE_INDEXABLE=false` para entornos de prueba; las ramas de Cloudflare distintas de `PRODUCTION_BRANCH` (por defecto `main`) se excluyen automáticamente. Vite y el prerender leen las mismas variables de `.env.production` o del entorno. El navegador mantiene noindex fuera del origen oficial. `_headers` protege previews y 404; `_redirects` consolida la raíz en `/web/` y las rutas sin barra final. Estos archivos están destinados a Cloudflare Pages y requieren equivalencias si cambia el hosting.
 
-La publicación, la verificación de propiedad en Google Search Console y el envío de `https://cenardarbitraje.com/sitemap.xml` son pasos externos posteriores. Se incluyen redirecciones 301 de Organigrama, Secretaría General, Alto Consejo y la antigua página de preguntas frecuentes a sus destinos actuales. Completar cualquier otra equivalencia histórica necesaria y conservar `/web/wp-content/uploads/` antes de sustituir el sitio original.
+La publicación, la verificación de propiedad en Google Search Console y el envío de `https://cenardarbitraje.com/sitemap.xml` son pasos externos posteriores. Se incluyen redirecciones 301 de Organigrama, Secretaría General, Alto Consejo y la antigua página de preguntas frecuentes a sus destinos actuales. El prerender añade una redirección 301 exacta por cada PDF migrado del catálogo, desde `urlLegacy` hacia `urlPublic`. Los PDF se colocan en `public/documentos/` y las fichas pendientes tienen `urlPublic: null`.
 Servir los archivos de `dist/`, resolviendo `/web/<ruta>/` a su `index.html`. Servir `404.html` con estado HTTP 404 para rutas desconocidas. No utilizar un fallback universal 200 que oculte errores. La configuración concreta depende del hosting aprobado.
 
 ## Alcance

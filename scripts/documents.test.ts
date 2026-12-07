@@ -15,9 +15,9 @@ test("catalogue preserves all original service references while sharing identica
       expected.push(`${service}|${link.url}`);
   }
   const actual = documents.flatMap(
-    (doc: { services: string[]; urlPublic: string }) =>
+    (doc: { services: string[]; urlLegacy: string }) =>
       doc.services.map(
-        (service) => `${service.toLowerCase()}|${doc.urlPublic}`,
+        (service) => `${service.toLowerCase()}|${doc.urlLegacy}`,
       ),
   );
   assert.deepEqual([...actual].sort(), expected.sort());
@@ -26,7 +26,7 @@ test("catalogue preserves all original service references while sharing identica
     documents.length,
   );
   assert.equal(
-    new Set(documents.map((doc: { urlPublic: string }) => doc.urlPublic)).size,
+    new Set(documents.map((doc: { urlLegacy: string }) => doc.urlLegacy)).size,
     documents.length,
   );
   const directives = documents.filter((doc: { title: string }) =>
@@ -34,7 +34,7 @@ test("catalogue preserves all original service references while sharing identica
   );
   assert.equal(directives.length, 2);
   assert.notEqual(directives[0].id, directives[1].id);
-  assert.notEqual(directives[0].urlPublic, directives[1].urlPublic);
+  assert.notEqual(directives[0].urlLegacy, directives[1].urlLegacy);
   assert.ok(
     documents.some((doc: { services: string[] }) => doc.services.length > 1),
   );

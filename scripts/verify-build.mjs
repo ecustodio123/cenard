@@ -3,6 +3,7 @@ import { readdir, readFile, stat } from 'node:fs/promises'
 import { join } from 'node:path'
 import { pages as visiblePages, previewPages } from '../src/data/site.ts'
 import { legacyRedirects, productionIndexable } from '../src/data/seo-config.ts'
+import documents from '../src/data/documents.json' with { type: 'json' }
 
 async function files(directory) {
   const output = []
@@ -71,6 +72,28 @@ assert.ok(!notFound.includes('id="cenard-structured-data"'), '404 has no institu
 console.log('Verified canonical URLs, social metadata, JSON-LD, sitemap consistency and 404 exclusion.')
 
 const redirects = await readFile('dist/_redirects', 'utf8')
+const documentRules = redirects.trim().split('\n').filter(rule => rule.startsWith('/web/wp-content/uploads/'))
+const connectedDocuments = documents.filter(doc => doc.urlPublic)
+assert.deepEqual(documentRules, connectedDocuments.map(doc => `${new URL(doc.urlLegacy).pathname} ${doc.urlPublic} 301`))
+const publicPdfPaths = new Set()
+for (const doc of connectedDocuments) {
+  assert.match(doc.urlPublic, /^\/documentos\/[a-z0-9-]+\.pdf$/)
+  const pdf = await readFile(join('dist', doc.urlPublic))
+  assert.equal(pdf.subarray(0, 5).toString(), '%PDF-', doc.urlPublic)
+  assert.deepEqual(pdf, await readFile(join('public', doc.urlPublic)), `Unchanged PDF: ${doc.urlPublic}`)
+  publicPdfPaths.add(doc.urlPublic)
+}
+for (const path of pages) {
+  const html = await readFile(path, 'utf8')
+  assert.doesNotMatch(html, /href="[^"]*\/wp-content\/uploads\/[^"]*\.pdf"/i, `No legacy PDF links: ${path}`)
+  for (const [, anchor, href] of html.matchAll(/(<a\b[^>]*\bhref="(\/documentos\/[^"]+)"[^>]*>)/g)) {
+    assert.ok(publicPdfPaths.has(href), `Known PDF: ${href} from ${path}`)
+    assert.match(anchor, /\btarget="_blank"/)
+    assert.match(anchor, /\brel="noopener noreferrer"/)
+  }
+}
+console.log(`Verified ${publicPdfPaths.size} local PDFs, document links and exact legacy redirects.`)
+
 for (const [from, to] of legacyRedirects) {
   assert.ok(redirects.includes(`${from} ${to} 301`), `Legacy redirect: ${from}`)
   const [path, fragment] = to.split('#')

@@ -7,7 +7,7 @@ const run = (criteria = {}) => filterDocuments(documents, { query: '', service: 
 
 test('catalogue keeps 16 distinct records and 21 service references', () => {
   assert.equal(run().length, 16);
-  assert.equal(new Set(run().map(d => d.urlPublic)).size, 16);
+  assert.equal(new Set(run().map(d => d.id)).size, 16);
   assert.equal(documents.reduce((sum, d) => sum + d.references.length, 0), 21);
 });
 test('service association includes shared documents', () => {
@@ -31,9 +31,11 @@ test('no matches returns an empty collection and empty criteria restore all docu
   assert.equal(run({ query: 'zzsincoincidenciaszz' }).length, 0);
   assert.equal(run().length, 16);
 });
-test('same-title directives remain distinct with their original URLs and services', () => {
+test('each service retains its own directive entry and opens the shared PDF', () => {
   const directives = run({ query: 'Directiva 01' });
-  assert.equal(directives.length, 2);
-  assert.ok(directives.find(d => d.services.includes('Arbitraje'))?.urlPublic.includes('/2026/07/'));
-  assert.ok(directives.find(d => d.services.includes('JPRD'))?.urlPublic.includes('/2025/08/'));
+  assert.deepEqual(directives.map(d => d.id).sort(), ['directiva-01-arbitraje', 'directiva-01-jprd']);
+  for (const service of ['Arbitraje', 'JPRD']) {
+    const [directive] = run({ query: 'Directiva 01', service });
+    assert.equal(directive?.urlPublic, '/documentos/directiva-01-incorporacion-y-renovacion.pdf');
+  }
 });

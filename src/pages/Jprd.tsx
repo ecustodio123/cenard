@@ -1,5 +1,5 @@
 import { Calculator, FileCheck2, UsersRound, PanelsTopLeft } from "lucide-react";
-import { ArrowLink, ButtonLink, Eyebrow } from "../components/UI";
+import { ArrowLink, ButtonLink, Eyebrow, ServiceDocumentRow } from "../components/UI";
 import { documents } from "../data/documents";
 import { pathFor } from "../data/site";
 import "./arbitration.css";
@@ -86,10 +86,7 @@ export function JprdPage() {
             <details className="arbitration-document-group" open>
               <summary><span><span className="arbitration-group-label">Agrupación de origen</span><span className="arbitration-group-title">Desde el 04/08/2025</span></span><span className="arbitration-disclosure"><span className="arbitration-show">Mostrar documentos</span><span className="arbitration-hide">Ocultar documentos</span></span></summary>
               <div className="arbitration-document-rows">
-                {jprdDocuments.map(doc => <a key={doc.id} className="arbitration-document" href={doc.urlPublic} target="_blank" rel="noopener noreferrer">
-                  <span><span className="arbitration-document-title">{doc.title}</span><span className="arbitration-document-type">{doc.type} · PDF</span></span>
-                  <span className="arbitration-pdf-action">Ver PDF<span className="sr-only"> · abre en otra pestaña</span></span>
-                </a>)}
+                {jprdDocuments.map(doc => <ServiceDocumentRow key={doc.id} document={doc} />)}
               </div>
             </details>
           </div>

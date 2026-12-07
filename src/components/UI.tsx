@@ -4,6 +4,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router";
 import type { ReactNode } from "react";
+import type { InstitutionalDocument } from "../data/documents";
 
 export function ArrowLink({
   to,
@@ -49,7 +50,7 @@ export function ExternalLink({
       href={href}
       className={`text-link ${className}`}
       target="_blank"
-      rel="noreferrer"
+      rel="noopener noreferrer"
     >
       {children}
       <span className="sr-only"> (abre en otra pestaña)</span>
@@ -127,6 +128,25 @@ export function PageIntro({
     </section>
   );
 }
+export function DocumentLink({ href, className, children }: {
+  href: string | null;
+  className: string;
+  children: ReactNode;
+}) {
+  return href
+    ? <a className={className} href={href} target="_blank" rel="noopener noreferrer">{children}</a>
+    : <div className={className}>{children}</div>;
+}
+
+export function ServiceDocumentRow({ document }: { document: InstitutionalDocument }) {
+  return (
+    <DocumentLink className="arbitration-document" href={document.urlPublic}>
+      <span><span className="arbitration-document-title">{document.title}</span><span className="arbitration-document-type">{document.type} · PDF</span></span>
+      <span className="arbitration-pdf-action">{document.urlPublic ? <>Ver PDF<span className="sr-only"> · abre en otra pestaña</span></> : "Documento pendiente"}</span>
+    </DocumentLink>
+  );
+}
+
 export function DocumentRow({
   title,
   subtitle,
@@ -135,11 +155,11 @@ export function DocumentRow({
 }: {
   title: string;
   subtitle: string;
-  href: string;
+  href: string | null;
   services?: string[];
 }) {
   return (
-    <a className="document-row" href={href} target="_blank" rel="noreferrer">
+    <DocumentLink className="document-row" href={href}>
       <span className="file-icon">
         <FileText size={23} aria-hidden="true" />
       </span>
@@ -156,11 +176,10 @@ export function DocumentRow({
         )}
         <span className="document-subtitle">{subtitle}</span>
       </span>
-      <span className="document-action">
-        Ver PDF
+      <span className={href ? "document-action" : "document-pending"}>
+        {href ? <>Ver PDF<span className="sr-only"> · abre en otra pestaña</span></> : "Documento pendiente"}
       </span>
-      <span className="sr-only"> (abre en otra pestaña)</span>
-    </a>
+    </DocumentLink>
   );
 }
 export function EmptyState({ reset }: { reset: () => void }) {

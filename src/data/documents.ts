@@ -6,7 +6,8 @@ export interface InstitutionalDocument {
   services: string[];
   type: string;
   sourceGrouping: { kind: string; label: string };
-  urlPublic: string;
+  urlPublic: string | null;
+  urlLegacy: string;
   references: { id: string; service: string; urlOrigin: string }[];
   // Unknown metadata stays absent; source grouping does not establish these dates.
   publicationDate?: string;

@@ -1,6 +1,7 @@
 import { useSearchParams, useNavigate, useLocation, Link } from "react-router";
 import { Search, FileText } from "lucide-react";
 import { Combobox } from "../components/Combobox";
+import { DocumentLink } from "../components/UI";
 import { HighlightedText } from "../components/HighlightedText";
 import { ResourceHeader, ResourceFilterPanel, ResourceResults, ResourceCriteria,
   ResourceGroupHeading, ResourceEmpty, ResourceRelated } from "../components/ResourceUI";
@@ -75,17 +76,17 @@ export function DocumentsPage() {
         <div className="doclib-catalogue">
           {visibleGroups.map(group => <section className="doclib-group" key={group.id} aria-labelledby={group.id}>
               <ResourceGroupHeading id={group.id} title={group.title} countLabel={`${group.matches.length} ${group.matches.length === 1 ? "documento" : "documentos"}`} />
-              <div className="doclib-rows">{group.matches.map(doc => <a className="doclib-row" key={doc.id} href={doc.urlPublic} target="_blank" rel="noopener noreferrer">
+              <div className="doclib-rows">{group.matches.map(doc => <DocumentLink className="doclib-row" key={doc.id} href={doc.urlPublic}>
                 <span className="doclib-file"><FileText size={23} strokeWidth={1.3} aria-hidden="true" /></span>
                 <span className="doclib-document-copy"><span className="doclib-document-title"><HighlightedText text={doc.title} query={query} /></span><span className="doclib-document-meta"><span className="doclib-services">{doc.services.map(associated => <span key={associated}><HighlightedText text={associated} query={query} /></span>)}</span><span><HighlightedText text={doc.type} query={query} /> · PDF</span></span></span>
-                <span className="doclib-open">Ver PDF<span className="sr-only"> · abre en otra pestaña</span></span>
-              </a>)}</div>
+                <span className="doclib-open">{doc.urlPublic ? <>Ver PDF<span className="sr-only"> · abre en otra pestaña</span></> : "Documento pendiente"}</span>
+              </DocumentLink>)}</div>
             </section>)}
           {!filtered.length && <ResourceEmpty icon={<FileText size={30} strokeWidth={1.3} aria-hidden="true" />} title="No encontramos documentos con estos criterios" message="Prueba con otro término o elimina alguno de los filtros." action={<button className="button button-secondary" onClick={reset}>Restablecer filtros</button>} />}
         </div>
         {filtered.length > 0 && <a className="doclib-back-to-filters" href="#filtros-documentales" onClick={() => focusDestination("filtros-documentales")}>Volver a filtros</a>}
 
-        <aside className="doclib-source"><h2>Sobre las fuentes y la vigencia</h2><p>Los documentos conservan sus enlaces públicos originales. Las agrupaciones reproducen la organización de la fuente y no acreditan la vigencia de cada archivo.</p></aside>
+        <aside className="doclib-source"><h2>Sobre las fuentes y la vigencia</h2><p>Las agrupaciones reproducen la organización de la fuente y no acreditan la vigencia de cada archivo.</p></aside>
         <ResourceRelated id="doclib-related-title">
           <article><h3>Registros y constancias institucionales</h3><p>Consulta los documentos de certificación y autorización institucional.</p><Link to={pathFor("certificaciones")}>Consultar certificaciones</Link></article>
           <article><h3>Formato de reclamaciones</h3><p>Consulta el formato público de reclamaciones.</p><a href={site.claimsForm}>Obtener formato de reclamaciones · DOCX</a></article>

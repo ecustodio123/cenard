@@ -27,14 +27,15 @@
 .doclib-group + .doclib-group { margin-top: 32px; }
 .doclib-rows { border-inline: 1px solid var(--line); background: white; }
 .doclib-row { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 20px; align-items: center; min-height: 100px; padding: 20px 22px; border-bottom: 1px solid var(--line); }
-.doclib-row:hover, .doclib-row:focus-visible { background: #f0f4ec; }
+a.doclib-row:hover, a.doclib-row:focus-visible { background: #f0f4ec; }
 .doclib-file { color: var(--green); align-self: center; }
 .doclib-document-title { display: block; font-size: 18px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
 .doclib-document-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; margin-top: 9px; font-size: 13px; color: var(--muted); }
 .doclib-services { display: inline-flex; gap: 6px; flex-wrap: wrap; }
 .doclib-services > span { display: inline-block; font-size: 11px; line-height: 1.5; padding: 2px 7px; color: var(--green); background: #eaf0e6; }
 .doclib-observation { display: block; font-size: 13px; margin-top: 8px; color: var(--muted); }
-.doclib-open { font-size: 14px; text-decoration: underline; text-underline-offset: 5px; padding-block: 12px; }
+.doclib-open { font-size: 14px; padding-block: 12px; }
+a.doclib-row .doclib-open { text-decoration: underline; text-underline-offset: 5px; }
 .doclib-source { border-left: 2px solid var(--accent); padding: 4px 0 4px 20px; margin-top: 32px; }
 .doclib-source h2 { font-family: var(--sans); font-size: 16px; font-weight: 600; letter-spacing: 0; margin-bottom: 10px; }
 .doclib-source p { font-size: 15px; line-height: 1.7; }

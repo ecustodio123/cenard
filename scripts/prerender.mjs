@@ -2,6 +2,7 @@ import { createServer, loadEnv } from "vite";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import { officialOrigin, productionIndexable, legacyRedirects } from "../src/data/seo-config.ts";
+import documents from "../src/data/documents.json" with { type: "json" };
 
 // Normalize an existing output as well, so repeating prerender never duplicates metadata
 // or reuses the previously rendered homepage as another route's content.
@@ -45,6 +46,7 @@ try {
   // Keep the existing /web/ paths and consolidate the duplicate root homepage.
   const redirects = [
     "/ /web/ 301",
+    ...documents.filter(doc => doc.urlPublic).map(doc => `${new URL(doc.urlLegacy).pathname} ${doc.urlPublic} 301`),
     "/admin/* /admin.html 200",
     ...[...routes, ...previewRoutes].map((r) => `${r.path.slice(0, -1)} ${r.path} 301`),
     ...legacyRedirects.flatMap(([from, to]) => [`${from} ${to} 301`, `${from.slice(0, -1)} ${to} 301`]),

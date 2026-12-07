@@ -8,8 +8,10 @@ import type { Currency, DesignMode, DesignValues } from "../components/calculato
 import "./calculator-design.css";
 
 import { calculateCosts } from "../lib/costs/engine";
-import { regulationUrl as costsRegulation } from "../lib/costs/tables";
+import { documents } from "../data/documents";
 import type { CostResult } from "../lib/costs/types";
+
+const costsRegulation = documents.find(document => document.id === "reglamento-costos-2025")?.urlPublic;
 
 // Local draft engine. No amounts are sent or persisted. Existing legacy logic is not used.
 export function CalculatorPage() {
@@ -42,9 +44,9 @@ export function CalculatorPage() {
   return <div className="cost-design-page">
     <ResourceHeader label="Herramientas institucionales" title="Calculadora de costos" description="Selecciona una modalidad e ingresa los datos de referencia.">
       <div className="cost-design-header-note">
-        <a href={costsRegulation} target="_blank" rel="noopener noreferrer">
+        {costsRegulation ? <a href={costsRegulation} target="_blank" rel="noopener noreferrer">
           Consultar Reglamento de Costos · PDF<span className="sr-only"> (se abre en otra pestaña)</span>
-        </a>
+        </a> : <span>Reglamento de Costos · Documento pendiente</span>}
       </div>
     </ResourceHeader>
     <div className="container cost-design-content">

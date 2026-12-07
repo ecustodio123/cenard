@@ -1,5 +1,4 @@
 import type { CostConfig, RuleSource } from "./types.ts";
-export const regulationUrl = "https://cenardarbitraje.com/web/wp-content/uploads/2026/05/REGLAMENTO-DE-COSTOS-2025-ACTUALIZADO.pdf";
 const source = (article: string, printedPages: number[], detail: string): RuleSource => ({ article, printedPages, detail });
 export const sources = {
   regular: source("Artículo 2", [1, 2], "Escalas del Centro y por cada árbitro; porcentaje sobre cuantía total."),

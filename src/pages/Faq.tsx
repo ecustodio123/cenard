@@ -26,7 +26,9 @@ export function FaqPage() {
               <div className="faq-resource-answer">
                 <div className="faq-resource-reading">
                   {question.items?.length ? <ul>{question.items.map(item => <li key={item}>{item}</li>)}</ul> : <p>{question.a}</p>}
-                  {document && <><ExternalLink href={document.urlPublic}>Consultar Reglamento Procesal y Apéndices (PDF)</ExternalLink><span className="faq-resource-document-hint" aria-hidden="true">Abre en otra pestaña.</span></>}
+                  {document && (document.urlPublic
+                    ? <><ExternalLink href={document.urlPublic}>Consultar Reglamento Procesal y Apéndices (PDF)</ExternalLink><span className="faq-resource-document-hint" aria-hidden="true">Abre en otra pestaña.</span></>
+                    : <span>Documento pendiente</span>)}
                 </div>
               </div>
             </details>;

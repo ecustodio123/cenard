@@ -206,10 +206,10 @@ export function CertificationsPage() {
                     <p className="credential-category">{item.category}</p>
                     <h3>{item.title}</h3>
                     <p className="credential-description">{item.description}</p>
-                    <a href={certificate.url} className="credential-action" target="_blank" rel="noreferrer">
+                    {certificate.urlPublic ? <a href={certificate.urlPublic} className="credential-action" target="_blank" rel="noopener noreferrer">
                       Ver documento
                       <span className="sr-only"> · {item.title} (PDF, abre en otra pestaña)</span>
-                    </a>
+                    </a> : <span className="credential-pending">Documento pendiente</span>}
                   </div>
                 </article>
               );

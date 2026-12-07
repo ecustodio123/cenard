@@ -1,5 +1,5 @@
 import { Calculator, CalendarDays, FileDown, FileText, UsersRound, PanelsTopLeft } from "lucide-react";
-import { ButtonLink, Eyebrow, ArrowLink } from "../components/UI";
+import { ButtonLink, Eyebrow, ArrowLink, ServiceDocumentRow } from "../components/UI";
 import { documents } from "../data/documents";
 import { pathFor } from "../data/site";
 import { arbitrationRequestPdf } from "../data/service-assets";
@@ -76,7 +76,7 @@ export function ArbitrationPage() {
         </div>
         <div className="arbitration-request-download">
           {arbitrationRequestPdf ? <a className="arbitration-download-link" href={arbitrationRequestPdf} download><FileDown size={28} aria-hidden="true" /><span>Descargar modelo de solicitud arbitral</span><span className="sr-only"> · PDF</span></a>
-            : <><button className="arbitration-download-link" type="button" disabled aria-describedby="arbitration-model-status"><FileDown size={28} aria-hidden="true" /><span>Descargar modelo de solicitud arbitral</span></button><p id="arbitration-model-status">Modelo de solicitud no disponible para descarga.</p></>}
+            : <p className="arbitration-download-pending"><FileDown size={28} aria-hidden="true" /><span>Modelo de solicitud arbitral · Documento pendiente</span></p>}
         </div>
       </section>
 
@@ -93,10 +93,7 @@ export function ArbitrationPage() {
                 <summary><span><span className="arbitration-group-label">{group.subtitle}</span><span className="arbitration-group-title">{group.label}</span><span className="arbitration-group-date"><CalendarDays size={17} aria-hidden="true" />{group.date}</span></span><span className="arbitration-disclosure"><span className="arbitration-show">Mostrar documentos</span><span className="arbitration-hide">Ocultar documentos</span></span></summary>
                 <div className="arbitration-document-rows">
                   {arbitrationDocuments.filter(d => (d.sourceGrouping.kind === "historico") === group.historical).map(d => (
-                    <a key={d.id} className="arbitration-document" href={d.urlPublic} target="_blank" rel="noopener noreferrer">
-                      <span><span className="arbitration-document-title">{d.title}</span><span className="arbitration-document-type">{d.type} · PDF</span></span>
-                      <span className="arbitration-pdf-action">Ver PDF<span className="sr-only"> · abre en otra pestaña</span></span>
-                    </a>
+                    <ServiceDocumentRow key={d.id} document={d} />
                   ))}
                 </div>
               </details>
