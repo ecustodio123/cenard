@@ -77,7 +77,7 @@ const connectedDocuments = documents.filter(doc => doc.urlPublic)
 assert.deepEqual(documentRules, connectedDocuments.map(doc => `${new URL(doc.urlLegacy).pathname} ${doc.urlPublic} 301`))
 const publicPdfPaths = new Set()
 for (const doc of connectedDocuments) {
-  assert.match(doc.urlPublic, /^\/documentos\/[a-z0-9-]+\.pdf$/)
+  assert.match(doc.urlPublic, /^\/documentos\/(?:historico\/)?[a-z0-9-]+\.pdf$/)
   const pdf = await readFile(join('dist', doc.urlPublic))
   assert.equal(pdf.subarray(0, 5).toString(), '%PDF-', doc.urlPublic)
   assert.deepEqual(pdf, await readFile(join('public', doc.urlPublic)), `Unchanged PDF: ${doc.urlPublic}`)
