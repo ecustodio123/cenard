@@ -12,7 +12,6 @@ export const site = {
     "secretariageneral@cenardarbitraje.com",
   ],
   address: "Av. del Ejército 1180, Magdalena del Mar, Oficina 1404",
-  claimsForm: "https://cenardarbitraje.com/web/wp-content/uploads/2025/05/Formato-de-Reclamaciones-CENARD.docx",
   hours: "Lunes a viernes · 09:00 a 16:30",
   laudos:
     "https://drive.google.com/drive/folders/1s9m-DFrRpSkRRe-YKwb4CwGePuy1zJOa?usp=sharing",

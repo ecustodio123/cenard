@@ -104,8 +104,6 @@ a.arbitration-document .arbitration-pdf-action { text-decoration: underline; tex
 .arbitration-request-download { margin-top: 32px; }
 .arbitration-download-link { display: inline-flex; align-items: center; gap: 18px; max-width: 100%; min-height: 76px; padding: 18px 24px; border: 1px solid var(--line); border-radius: 14px; background: white; color: var(--green); font: 600 17px/1.5 var(--sans); text-align: left; }
 .arbitration-download-link > svg { flex-shrink: 0; }
-.arbitration-download-pending { display: flex; align-items: center; gap: 18px; color: var(--muted); font-size: 14px; }
-.arbitration-download-pending > svg { flex-shrink: 0; }
 .arbitration-group-title { text-transform: uppercase; }
 .arbitration-group-date { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 17px; font-weight: 500; }
 @media (max-width: 767px) {

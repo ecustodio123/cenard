@@ -74,10 +74,9 @@ export function ArbitrationPage() {
         <div className="arbitration-accompaniment-grid">
           {startingSteps.map((item, i) => <article key={item.title}><span className="arbitration-number">0{i + 1}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}
         </div>
-        <div className="arbitration-request-download">
-          {arbitrationRequestPdf ? <a className="arbitration-download-link" href={arbitrationRequestPdf} download><FileDown size={28} aria-hidden="true" /><span>Descargar modelo de solicitud arbitral</span><span className="sr-only"> · PDF</span></a>
-            : <p className="arbitration-download-pending"><FileDown size={28} aria-hidden="true" /><span>Modelo de solicitud arbitral · Documento pendiente</span></p>}
-        </div>
+        {arbitrationRequestPdf && <div className="arbitration-request-download">
+          <a className="arbitration-download-link" href={arbitrationRequestPdf} download><FileDown size={28} aria-hidden="true" /><span>Descargar modelo de solicitud arbitral</span><span className="sr-only"> · PDF</span></a>
+        </div>}
       </section>
 
       <section className="arbitration-library" aria-labelledby="normativa-arbitraje">

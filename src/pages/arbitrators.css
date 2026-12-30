@@ -102,3 +102,27 @@
 .arb-directory .arb-load-state p { font-size: 16px; line-height: 1.7; }
 .arb-directory .arb-load-state button { margin-top: 20px; min-height: 44px; }
 .arb-directory .arb-groups button:disabled, .arb-directory .arb-alphabet button:disabled { cursor: default; opacity: .65; }
+
+.arb-skeleton-summary { flex-direction: column; align-items: start; justify-content: center; gap: 12px; min-height: 56px; }
+.arb-skeleton-bar { display: block; width: 65%; height: 14px; border-radius: 4px; background: #e5ece5; }
+.arb-skeleton-summary .arb-skeleton-bar:first-child { width: min(200px, 100%); height: 20px; }
+.arb-skeleton-summary .arb-skeleton-bar:last-child { width: min(440px, 85%); }
+.arb-skeleton .arb-directory-context { align-items: center; min-height: 21px; }
+.arb-skeleton .arb-directory-context .arb-skeleton-bar { width: min(190px, 100%); }
+.arb-skeleton-list { background: white; border: 1px solid var(--line); border-top: 2px solid var(--green); }
+.arb-skeleton-row { display: grid; grid-template-columns: 27% 14% 17% 28% 14%; align-items: center; min-height: 59px; }
+.arb-skeleton-row + .arb-skeleton-row { border-top: 1px solid var(--line); }
+.arb-skeleton-header { min-height: 48px; background: #e8ece3; }
+.arb-skeleton-header .arb-skeleton-bar { background: #d8e1d7; }
+.arb-skeleton-cell { padding-inline: clamp(12px, 1.3vw, 18px); }
+.arb-skeleton-cell:first-child .arb-skeleton-bar { width: 86%; }
+.arb-skeleton-row:nth-child(even) .arb-skeleton-cell:last-child .arb-skeleton-bar { width: 78%; }
+@media (max-width: 767px) {
+  .arb-skeleton-list .arb-skeleton-row { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 22px 18px; }
+  .arb-skeleton-list .arb-skeleton-header { display: none; }
+  .arb-skeleton-header + .arb-skeleton-row { border-top: 0; }
+  .arb-skeleton-cell { display: grid; align-content: center; gap: 8px; min-height: 46px; padding-inline: 0; }
+  .arb-skeleton-cell:first-child { min-height: 29px; }
+  .arb-skeleton-cell:first-child .arb-skeleton-bar { height: 18px; }
+  .arb-skeleton-cell:not(:first-child)::before { content: ""; width: 28%; height: 10px; border-radius: 4px; background: #e5ece5; }
+}

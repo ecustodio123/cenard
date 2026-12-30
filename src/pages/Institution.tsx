@@ -471,17 +471,6 @@ export function ContactPage() {
             />
           </div>
         </section>
-
-        <section id="reclamaciones" className="contact-resource-claims" aria-labelledby="reclamaciones-titulo">
-          <Eyebrow>Recurso público</Eyebrow>
-          <h2 id="reclamaciones-titulo" tabIndex={-1}>Libro de Reclamaciones</h2>
-          <p>
-            Formato público disponible para descarga. Para información sobre su presentación, comunícate con CENARD a través de nuestros canales de atención.
-          </p>
-          <a className="contact-resource-claims-link" href={site.claimsForm}>
-            Descargar libro de reclamaciones 
-          </a>
-        </section>
       </div>
     </div>
   );

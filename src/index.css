@@ -883,9 +883,6 @@ section[id] {
   font-size: 10px;
   color: #abc0b2;
 }
-.footer-bottom a {
-  text-decoration: underline;
-}
 .preview-label {
   display: flex;
   align-items: center;
@@ -3927,7 +3924,6 @@ figcaption,
 .footer-phone-row .footer-icon-link { align-items: center !important; }
 .footer-phone-row .footer-icon-link svg { margin-top: 0; }
 .footer-compact .footer-bottom { margin-top: 22px; padding: 6px 0; align-items: center; flex-wrap: wrap; gap: 0 24px; }
-.footer-compact .footer-bottom > a { min-height: 44px; display: inline-flex; align-items: center; }
 .footer-compact .preview-label { padding-top: 10px; }
 @media (min-width: 768px) and (max-width: 1023px) {
   .footer-compact .footer-grid { grid-template-columns: .9fr 1.1fr; gap: 24px 40px; }
@@ -3951,8 +3947,6 @@ figcaption,
   .footer-compact .footer-grid > div:last-child { border-top: 1px solid #ffffff20; padding-top: 18px; }
   .footer-compact .footer-grid > div:last-child .text-link { min-height: 44px; }
   .footer-compact .footer-bottom { margin-top: 18px; padding: 13px 0; align-items: flex-start; flex-direction: row; gap: 0 20px; }
-  .footer-compact .footer-bottom > span:first-child { width: 100%; margin-bottom: 4px; }
-  .footer-compact .footer-bottom > span:last-child { min-height: 44px; display: inline-flex; align-items: center; gap: 4px; }
   .footer-compact .preview-label { font-size: 12px !important; }
 }
 @media (max-width: 359px) {

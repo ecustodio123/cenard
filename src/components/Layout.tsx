@@ -306,7 +306,6 @@ export function Layout() {
           </div>
           <div className="footer-bottom">
             <span>© 2025 CENARD Arbitraje. Todos los derechos reservados.</span>
-            <a href={site.claimsForm}>Libro de Reclamaciones (DOCX)</a>
           </div>
         </div>
       </footer>

@@ -60,9 +60,9 @@ Mesa de Partes y Atenea están excluidos y no se visitaron. No se modificaron el
 
 ## Revisión editorial institucional (27/10/2026)
 
-La biblioteca cuenta documentos/versiones y muestra una ficha por archivo común, conservando sus servicios. Las etiquetas de fecha indican agrupación de origen y aplicación por confirmar. Certificaciones y el formato de reclamaciones se enlazan como recursos relacionados fuera del catálogo.
+La biblioteca cuenta documentos/versiones y muestra una ficha por archivo común, conservando sus servicios. Las etiquetas de fecha indican agrupación de origen y aplicación por confirmar. Las certificaciones se enlazan como recurso relacionado fuera del catálogo.
 
-Los CTA, las FAQ con listas y enlace al Reglamento Procesal, la navegación entre autoridades y la sección `/web/contacto/#reclamaciones` conservan las rutas del proyecto. El bloque global de contacto se oculta únicamente en la propia página Contacto.
+Los CTA, las FAQ con listas y enlace al Reglamento Procesal y la navegación entre autoridades conservan las rutas del proyecto. El bloque global de contacto se oculta únicamente en la propia página Contacto.
 
 Pendientes específicos: `docs/pendientes-validacion-cenard.md`. Propuesta editorial sin publicar: `docs/propuesta-editorial-faq.md`. Comprobación de integridad del catálogo: `node --test scripts/documents.test.ts`. La prueba utiliza las referencias públicas archivadas para comprobar que no se pierden enlaces ni asociaciones por servicio.
 

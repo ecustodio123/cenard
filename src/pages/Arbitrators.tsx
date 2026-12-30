@@ -11,6 +11,7 @@ import { documents } from "../data/documents";
 import { pathFor, site } from "../data/site";
 import { normalize } from "../lib/search";
 import { DirectoryPagination } from "../components/DirectoryPagination";
+import { DirectorySkeleton } from "../components/DirectorySkeleton";
 import { useDirectoryMobile } from "../lib/use-directory-mobile";
 import { useHydrated } from "../lib/use-hydrated";
 import "./arbitrators.css";
@@ -98,7 +99,7 @@ export function ArbitratorsPage() {
         {ready && <ResourceResults count={result.filtered.length} label={result.filtered.length === 1 ? "registro encontrado" : "registros encontrados"} description="Cada registro se muestra una sola vez y puede pertenecer a uno o ambos grupos." />}
         <ResourceCriteria criteria={criteria} onRemove={key => update(key, "")} />
       </div>
-      {loading ? <div className="arb-load-state" role="status"><h2>Cargando nómina de árbitros</h2><p>Estamos consultando los registros visibles publicados por CENARD.</p></div>
+      {loading ? <DirectorySkeleton label="Cargando nómina de árbitros" columns={5} />
       : directory.isError ? <div className="arb-load-state" role="alert"><h2>No pudimos cargar la nómina</h2><p>{directory.error.message}</p><button className="button button-secondary" type="button" onClick={() => { void directory.refetch(); }}>Reintentar consulta</button></div>
       : all.length === 0 ? <ResourceEmpty icon={<UsersRound size={30} strokeWidth={1.3} aria-hidden="true" />} title="No hay registros visibles" message="La nómina no contiene registros disponibles para consulta pública en este momento." action={<button className="button button-secondary" type="button" onClick={() => { void directory.refetch(); }}>Actualizar nómina</button>} />
       : result.filtered.length ? <>
