@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { pages as visiblePages, previewPages } from '../src/data/site.ts'
 import { legacyRedirects, productionIndexable } from '../src/data/seo-config.ts'
 import documents from '../src/data/documents.json' with { type: 'json' }
+import certifications from '../src/data/certifications.json' with { type: 'json' }
 
 async function files(directory) {
   const output = []
@@ -73,7 +74,7 @@ console.log('Verified canonical URLs, social metadata, JSON-LD, sitemap consiste
 
 const redirects = await readFile('dist/_redirects', 'utf8')
 const documentRules = redirects.trim().split('\n').filter(rule => rule.startsWith('/web/wp-content/uploads/'))
-const connectedDocuments = documents.filter(doc => doc.urlPublic)
+const connectedDocuments = [...documents, ...certifications].filter(doc => doc.urlPublic)
 assert.deepEqual(documentRules, connectedDocuments.map(doc => `${new URL(doc.urlLegacy).pathname} ${doc.urlPublic} 301`))
 const publicPdfPaths = new Set()
 for (const doc of connectedDocuments) {
@@ -91,6 +92,10 @@ for (const path of pages) {
     assert.match(anchor, /\btarget="_blank"/)
     assert.match(anchor, /\brel="noopener noreferrer"/)
   }
+}
+const certificationsHtml = await readFile('dist/web/certificaciones/index.html', 'utf8')
+for (const certificate of certifications.filter(doc => doc.urlPublic)) {
+  assert.ok(certificationsHtml.includes(`href="${certificate.urlPublic}"`), `Certification PDF linked: ${certificate.title}`)
 }
 console.log(`Verified ${publicPdfPaths.size} local PDFs, document links and exact legacy redirects.`)
 
